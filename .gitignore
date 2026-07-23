@@ -1,0 +1,25 @@
+# Build outputs
+build/
+dist/
+*.jar
+
+# NetBeans private config
+nbproject/private/
+
+# Compiled classes
+**/*.class
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# GitHub internal
+.github/
+
+# Logs
+*.log

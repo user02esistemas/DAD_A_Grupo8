@@ -1,13 +1,17 @@
 # Build outputs
 build/
 dist/
+
+# JARs generados, pero permitir driver en libs/
 *.jar
+!libs/*.jar
 
 # NetBeans private config
 nbproject/private/
 
 # Compiled classes
 **/*.class
+sources.txt
 
 # IDE
 .vscode/

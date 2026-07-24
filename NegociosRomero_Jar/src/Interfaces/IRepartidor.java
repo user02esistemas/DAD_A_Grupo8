@@ -20,4 +20,7 @@ public interface IRepartidor extends Remote {
     
     RepartidorDTO obtenerDisponible() throws RemoteException;
     RepartidorDTO buscarPorUsuario(int idUsuario) throws RemoteException;
+
+    boolean actualizarDisponibilidad(int idRepartidor, boolean disponible)
+            throws RemoteException;
 }

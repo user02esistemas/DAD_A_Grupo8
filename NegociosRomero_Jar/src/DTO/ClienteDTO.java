@@ -1,4 +1,3 @@
-
 package DTO;
 
 import java.io.Serializable;
@@ -13,18 +12,26 @@ public class ClienteDTO implements Serializable {
     private String direccion;
     private String telefono;
     private String correo;
+    private Integer idUsuario;
 
     public ClienteDTO() {
     }
 
     public ClienteDTO(int idCliente, String dniRuc, String nombre,
             String direccion, String telefono, String correo) {
+        this(idCliente, dniRuc, nombre, direccion, telefono, correo, 0);
+    }
+
+    public ClienteDTO(int idCliente, String dniRuc, String nombre,
+            String direccion, String telefono, String correo,
+            Integer idUsuario) {
         this.idCliente = idCliente;
         this.dniRuc = dniRuc;
         this.nombre = nombre;
         this.direccion = direccion;
         this.telefono = telefono;
         this.correo = correo;
+        this.idUsuario = idUsuario;
     }
 
     public int getIdCliente() {
@@ -73,6 +80,14 @@ public class ClienteDTO implements Serializable {
 
     public void setCorreo(String correo) {
         this.correo = correo;
+    }
+
+    public Integer getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(Integer idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
     @Override

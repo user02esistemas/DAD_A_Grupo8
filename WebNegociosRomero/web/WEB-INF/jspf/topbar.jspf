@@ -1,0 +1,63 @@
+<%
+    String tbUsuario = session.getAttribute("usuario") != null
+            ? session.getAttribute("usuario").toString()
+            : "";
+
+    int tbIdRol = 0;
+
+    try {
+        Object tbRolObj = session.getAttribute("idRol");
+        if (tbRolObj != null) {
+            tbIdRol = Integer.parseInt(tbRolObj.toString());
+        }
+    } catch (Exception e) {
+        tbIdRol = 0;
+    }
+
+    String tbNombreRol = "Sin rol";
+
+    if (tbIdRol == 1) {
+        tbNombreRol = "Administrador";
+    } else if (tbIdRol == 2) {
+        tbNombreRol = "Cajero";
+    } else if (tbIdRol == 3) {
+        tbNombreRol = "Repartidor";
+    } else if (tbIdRol == 4) {
+        tbNombreRol = "Cliente";
+    }
+
+    String tbTituloPagina = request.getAttribute("tituloPagina") != null
+            ? request.getAttribute("tituloPagina").toString()
+            : "Sistema";
+
+    String tbSubtituloPagina = request.getAttribute("subtituloPagina") != null
+            ? request.getAttribute("subtituloPagina").toString()
+            : "Negocios Romero";
+%>
+
+<header class="app-topbar">
+
+    <div class="app-topbar-title">
+        <h3><%=tbTituloPagina%></h3>
+        <small><%=tbSubtituloPagina%></small>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+
+        <span class="user-pill">
+            <i class="bi bi-person-circle"></i> <%=tbUsuario%>
+        </span>
+
+        <span class="user-pill">
+            <i class="bi bi-shield-check"></i> <%=tbNombreRol%>
+        </span>
+
+        <a href="<%=request.getContextPath()%>/SrvLogout"
+           class="btn btn-dark btn-sm"
+           onclick="return confirmarCerrarSesion();">
+            <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+        </a>
+
+    </div>
+
+</header>

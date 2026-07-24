@@ -15,6 +15,7 @@ public class RepartidorDTO implements Serializable {
     private String placa;
     private boolean activo;
     private Integer idUsuario;
+    private boolean disponible;
 
     public RepartidorDTO() {
     }
@@ -22,18 +23,20 @@ public class RepartidorDTO implements Serializable {
     public RepartidorDTO(int idRepartidor, String dni, String nombre,
             String telefono, String vehiculo, String placa,
             boolean activo) {
-        this.idRepartidor = idRepartidor;
-        this.dni = dni;
-        this.nombre = nombre;
-        this.telefono = telefono;
-        this.vehiculo = vehiculo;
-        this.placa = placa;
-        this.activo = activo;
+        this(idRepartidor, dni, nombre, telefono, vehiculo, placa, activo,
+                null, true);
     }
-    
+
     public RepartidorDTO(int idRepartidor, String dni, String nombre,
         String telefono, String vehiculo, String placa,
         boolean activo, Integer idUsuario) {
+        this(idRepartidor, dni, nombre, telefono, vehiculo, placa, activo,
+                idUsuario, true);
+    }
+
+    public RepartidorDTO(int idRepartidor, String dni, String nombre,
+            String telefono, String vehiculo, String placa,
+            boolean activo, Integer idUsuario, boolean disponible) {
         this.idRepartidor = idRepartidor;
         this.dni = dni;
         this.nombre = nombre;
@@ -42,7 +45,9 @@ public class RepartidorDTO implements Serializable {
         this.placa = placa;
         this.activo = activo;
         this.idUsuario = idUsuario;
+        this.disponible = disponible;
     }
+
     public int getIdRepartidor() {
         return idRepartidor;
     }
@@ -99,12 +104,20 @@ public class RepartidorDTO implements Serializable {
         this.activo = activo;
     }
 
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
+    }
+
     @Override
     public String toString() {
         return nombre;
     }
     public Integer getIdUsuario() {
-    return idUsuario;
+        return idUsuario;
     }
 
     public void setIdUsuario(Integer idUsuario) {

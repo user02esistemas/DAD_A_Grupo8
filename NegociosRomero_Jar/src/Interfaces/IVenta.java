@@ -13,6 +13,10 @@ public interface IVenta extends Remote {
 
     List<VentaDTO> listar(String texto) throws RemoteException;
 
+    List<VentaDTO> listar(String texto, int pagina, int tamanio) throws RemoteException;
+
+    int contar(String texto) throws RemoteException;
+
     boolean insertar(VentaDTO obj) throws RemoteException;
 
     VentaDTO buscar(int id) throws RemoteException;

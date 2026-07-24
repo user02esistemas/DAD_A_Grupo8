@@ -1,4 +1,3 @@
-
 package DTO;
 
 import java.io.Serializable;
@@ -19,6 +18,8 @@ public class VentaDTO implements Serializable {
     private double total;
     private int idCliente;
     private int idUsuario;
+    private String origenVenta;
+    private String estadoVenta;
 
     public VentaDTO() {
     }
@@ -28,6 +29,17 @@ public class VentaDTO implements Serializable {
             String tipoVenta, Timestamp fecha,
             double subtotal, double igv, double total,
             int idCliente, int idUsuario) {
+        this(idVenta, serieComprobante, numComprobante, tipoComprobante,
+                tipoVenta, fecha, subtotal, igv, total, idCliente, idUsuario,
+                "Caja", "Registrada");
+    }
+
+    public VentaDTO(int idVenta, String serieComprobante,
+            String numComprobante, String tipoComprobante,
+            String tipoVenta, Timestamp fecha,
+            double subtotal, double igv, double total,
+            int idCliente, int idUsuario, String origenVenta,
+            String estadoVenta) {
         this.idVenta = idVenta;
         this.serieComprobante = serieComprobante;
         this.numComprobante = numComprobante;
@@ -39,6 +51,8 @@ public class VentaDTO implements Serializable {
         this.total = total;
         this.idCliente = idCliente;
         this.idUsuario = idUsuario;
+        this.origenVenta = origenVenta;
+        this.estadoVenta = estadoVenta;
     }
 
     public int getIdVenta() {
@@ -127,6 +141,22 @@ public class VentaDTO implements Serializable {
 
     public void setIdUsuario(int idUsuario) {
         this.idUsuario = idUsuario;
+    }
+
+    public String getOrigenVenta() {
+        return origenVenta;
+    }
+
+    public void setOrigenVenta(String origenVenta) {
+        this.origenVenta = origenVenta;
+    }
+
+    public String getEstadoVenta() {
+        return estadoVenta;
+    }
+
+    public void setEstadoVenta(String estadoVenta) {
+        this.estadoVenta = estadoVenta;
     }
 
     @Override

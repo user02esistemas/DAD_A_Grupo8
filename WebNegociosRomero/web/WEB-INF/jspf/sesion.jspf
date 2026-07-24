@@ -1,0 +1,44 @@
+<%
+    String usuario = session.getAttribute("usuario") != null ? session.getAttribute("usuario").toString() : "";
+    int idRol = 0;
+
+    try {
+        Object rolObj = session.getAttribute("idRol");
+
+        if (rolObj != null) {
+            idRol = Integer.parseInt(rolObj.toString());
+        }
+
+    } catch (Exception e) {
+        idRol = 0;
+    }
+
+    boolean esAdmin = idRol == 1;
+    boolean esCajero = idRol == 2;
+    boolean esRepartidor = idRol == 3;
+    boolean esCliente = idRol == 4;
+
+    String nombreRol = "Sin rol";
+
+    if (esAdmin) {
+        nombreRol = "Administrador";
+    } else if (esCajero) {
+        nombreRol = "Cajero";
+    } else if (esRepartidor) {
+        nombreRol = "Repartidor";
+    } else if (esCliente) {
+        nombreRol = "Cliente";
+    }
+
+    String tituloPagina = request.getAttribute("tituloPagina") != null
+            ? request.getAttribute("tituloPagina").toString()
+            : "Sistema";
+
+    String subtituloPagina = request.getAttribute("subtituloPagina") != null
+            ? request.getAttribute("subtituloPagina").toString()
+            : "Negocios Romero";
+
+    String menuActivo = request.getAttribute("menuActivo") != null
+            ? request.getAttribute("menuActivo").toString()
+            : "";
+%>
